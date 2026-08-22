@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ТТ Кликер — эволюция трендов</title>
+  <link rel="stylesheet" href="style/theme.css">
+  <link rel="stylesheet" href="style/phone.css">
+  <link rel="stylesheet" href="style/shop.css">
+</head>
+<body>
+  <div class="custom-bg" id="customBg"></div>
+
+  <button class="lang-btn" id="langBtn" aria-label="Сменить язык" title="Сменить язык"></button>
+
+  <div class="maintitle">
+    <span class="title-row"><span class="live-dot"></span><span data-i18n="ui.brandName">ТТ КЛИКЕР</span></span>
+    <span class="sub" data-i18n="ui.subtitle">покори ленту мемами</span>
+  </div>
+
+  <button class="rail-tab rail-tab-left" id="railTabLeft" data-i18n-attr="aria-label:ui.railUpgradesAria">
+    <span class="rail-tab-ico">⚡</span><span class="rail-tab-txt" data-i18n="ui.railUpgrades">Апгрейды</span>
+  </button>
+  <button class="rail-tab rail-tab-right" id="railTabRight" data-i18n-attr="aria-label:ui.railAutoAria">
+    <span class="rail-tab-ico">🤖</span><span class="rail-tab-txt" data-i18n="ui.railAuto">Авто</span>
+  </button>
+  <div class="rail-overlay" id="railOverlay"></div>
+
+  <div class="arena">
+
+    <aside class="rail rail-left" id="railLeft">
+      <div class="panel">
+        <div class="panel-title" data-i18n="ui.clickPowerTitle">Сила клика</div>
+        <div class="upgrade-list" id="clickUpgrades"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title" data-i18n="ui.boostsTitle">Множители</div>
+        <div class="upgrade-list" id="boostUpgrades"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title" data-i18n="ui.permMultTitle">Глобальные бонусы</div>
+        <div class="upgrade-list" id="multUpgrades"></div>
+      </div>
+    </aside>
+
+    <div class="phonewrap">
+
+      <div class="phone" id="phoneBody">
+        <div class="phone-screen">
+
+          <div class="topbar">
+            <div class="views-wrap">
+              <span class="views" id="views">0</span>
+              <span class="views-label" data-i18n="ui.viewsLabel">просмотров</span>
+            </div>
+            <div class="boost-chip hidden" id="boostChip">🔥 Рекомендации ×2</div>
+          </div>
+
+          <div class="video" id="video" draggable="false">
+            <div class="video-glow"></div>
+            <div class="video-shade"></div>
+            <div class="trend-head">
+              <div class="trend-emoji" id="trendEmoji">🐱</div>
+              <div class="trend-name" id="trendName">Эра Нормисов</div>
+              <div class="trend-slogan" id="trendSlogan">Просто танцуй под музыку 🐱</div>
+            </div>
+
+            <div class="progress-wrap">
+              <div class="progress-level" id="progressLevel"></div>
+              <div class="progress-bar" id="progressBar"></div>
+              <div class="progress-next" id="progressNext">Следующий: Дед Инсайд 💀</div>
+            </div>
+
+            <div class="particles" id="particles"></div>
+          </div>
+
+          <div class="side-actions">
+            <button class="side-btn" data-type="like"><span class="sb-ico">❤️</span><span class="sb-num">0</span></button>
+            <button class="side-btn" data-type="comment"><span class="sb-ico">💬</span><span class="sb-num" data-i18n="ui.comments">Комменты</span></button>
+            <button class="side-btn" data-type="share"><span class="sb-ico">➡️</span><span class="sb-num" data-i18n="ui.share">Делиться</span></button>
+            <button class="side-btn" data-type="sound"><span class="sb-ico">🎵</span><span class="sb-num" data-i18n="ui.defaultTag">#trend</span></button>
+          </div>
+
+          <div class="bottom-user">
+            <span class="avatar">🧑‍🎤</span>
+            <span class="handle"><b>@memlord</b> · <span class="status" data-i18n="ui.subscribe">подписаться</span></span>
+            <div class="income-line"><span data-i18n="ui.passiveLabel">пассивный:</span> <b id="incomePerSec">0</b><span data-i18n="ui.perSec">/сек</span></div>
+          </div>
+
+          <div class="shadowban hidden" id="shadowBan">
+            <div class="sb-box">
+              <div class="sb-ico">🔒</div>
+              <div class="sb-title" data-i18n="ui.sbTitle">Теневой бан!</div>
+              <div class="sb-desc" id="sbDesc"></div>
+              <div class="sb-progress"><div class="sb-fill" id="sbFill"></div></div>
+              <button class="sb-ad-btn" id="sbAdBtn" data-i18n="ui.sbAdBtn">📺 Разбан за рекламу</button>
+              <div class="sb-ad-timer hidden" id="sbAdTimer" data-i18n="ui.sbAdTimer">📺 Идёт показ рекламы...</div>
+              <div class="sb-hint" id="sbHint"></div>
+            </div>
+          </div>
+
+          <div class="daily-bonus hidden" id="dailyBonus">
+            <div class="db-box">
+              <div class="db-ico">🎁</div>
+              <div class="db-title" data-i18n="ui.dailyBonusTitle">Ежедневный бонус</div>
+              <div class="db-desc" data-i18n="ui.dailyBonusDesc">Возвращайся каждый день и получай бонус.</div>
+              <div class="db-amount-label" data-i18n="ui.dailyBonusAmountLabel">Бонус сегодня:</div>
+              <div class="db-amount" id="dailyBonusAmount">0</div>
+              <button class="db-claim-btn" id="dailyBonusClaimBtn" data-i18n="ui.dailyBonusClaimBtn">Забрать</button>
+              <button class="db-double-btn" id="dailyBonusDoubleBtn" data-i18n="ui.dailyBonusDoubleBtn">📺 Удвоить за рекламу</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="ctrl-btn active" id="tabStats" data-i18n="ui.tabStats">Статистика</button>
+        <button class="ctrl-btn" id="tabPhones" data-i18n="ui.tabPhones">Телефоны</button>
+      </div>
+
+      <div class="panel hidden" id="panelStats">
+        <div class="panel-title" data-i18n="ui.tabStats">Статистика</div>
+        <div class="stat-grid">
+          <div class="stat"><div class="stat-val" id="statViews">0</div><div class="stat-lab" data-i18n="ui.statLabViews">просмотров</div></div>
+          <div class="stat"><div class="stat-val" id="statClicks">0</div><div class="stat-lab" data-i18n="ui.statLabClicks">кликов</div></div>
+          <div class="stat"><div class="stat-val" id="statPerClick">1</div><div class="stat-lab" data-i18n="ui.statLabPerClick">за клик</div></div>
+          <div class="stat"><div class="stat-val" id="statPerSec">0</div><div class="stat-lab" data-i18n="ui.statLabPerSec">в секунду</div></div>
+          <div class="stat"><div class="stat-val" id="statTrend">—</div><div class="stat-lab" data-i18n="ui.statLabTrend">тренд</div></div>
+          <div class="stat"><div class="stat-val" id="statTotalEarned">0</div><div class="stat-lab" data-i18n="ui.statLabTotalEarned">всего заработано</div></div>
+        </div>
+        <div class="panel-title" data-i18n="ui.trendProgressTitle">Прогресс эволюции трендов</div>
+        <div class="trend-track" id="trendTrack"></div>
+      </div>
+
+      <div class="panel hidden" id="panelPhones">
+        <div class="panel-title" data-i18n="ui.phoneShopTitle">Магазин телефонов</div>
+        <div class="upgrade-list" id="phoneShopList"></div>
+      </div>
+
+    </div>
+
+    <aside class="rail rail-right" id="railRight">
+      <div class="panel">
+        <div class="panel-title" data-i18n="ui.automationTitle">Автоматизация</div>
+        <div class="upgrade-list" id="autoUpgrades"></div>
+      </div>
+    </aside>
+
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/assets.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/platform-bridge.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

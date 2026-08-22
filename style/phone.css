@@ -1,0 +1,485 @@
+/* ============ ТЕЛЕФОН ============ */
+.phone {
+  width: 330px;
+  height: 560px;
+  border-radius: 38px;
+  padding: 12px;
+  background: linear-gradient(145deg, #2a2a30, #141416);
+  box-shadow: 0 25px 60px rgba(0,0,0,.6), inset 0 0 0 2px #3a3a42;
+  position: relative;
+  flex-shrink: 0;
+  transition: background .3s, box-shadow .3s;
+}
+/* ============ СКИНЫ ТЕЛЕФОНОВ (магазин) ============
+   Меняется только рамка корпуса — экран внутри общий для всех моделей. */
+.phone.skin-clone {
+  background: linear-gradient(145deg, #9aa0a6, #5b5f66);
+  box-shadow: 0 25px 60px rgba(0,0,0,.6), inset 0 0 0 2px #c4c8cc;
+}
+.phone.skin-flagman {
+  background: linear-gradient(145deg, #101014, #000);
+  box-shadow: 0 25px 60px rgba(0,0,0,.7), inset 0 0 0 2px #4a4a52, inset 0 0 20px rgba(37,244,238,.08);
+}
+.phone.skin-gold {
+  background: linear-gradient(145deg, #f0c419, #7a5a12);
+  box-shadow: 0 25px 60px rgba(0,0,0,.6), inset 0 0 0 2px #ffe28a;
+}
+.phone.skin-quantum {
+  background: linear-gradient(145deg, #7a3ff2, #1fa8a0, #fe2c55);
+  background-size: 200% 200%;
+  animation: quantumShift 6s ease infinite;
+  box-shadow: 0 25px 60px rgba(122,63,242,.5), inset 0 0 0 2px rgba(255,255,255,.5);
+}
+@keyframes quantumShift {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+/* Кастомный скин телефона (assets/phones/<id>.*) — перекрывает CSS-градиент */
+.phone.has-custom-skin {
+  background-size: cover;
+  background-position: center;
+  animation: none;
+}
+
+.phone::before { /* вырез камеры */
+  content: "";
+  position: absolute;
+  top: 26px; left: 50%;
+  transform: translateX(-50%);
+  width: 90px; height: 22px;
+  background: #0b0b0c;
+  border-radius: 14px;
+  z-index: 30;
+}
+.phone-screen {
+  width: 100%;
+  height: 100%;
+  background: #000;
+  border-radius: 28px;
+  overflow: hidden;
+  position: relative;
+  padding-top: 42px; /* под вырез камеры */
+}
+
+/* ============ ВЕРХНЯЯ ПАНЕЛЬ ============ */
+.topbar {
+  position: absolute;
+  top: 42px; left: 0; right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  z-index: 20;
+  pointer-events: none;
+}
+.views-wrap {
+  background: rgba(0,0,0,.55);
+  backdrop-filter: blur(4px);
+  padding: 6px 12px;
+  border-radius: 20px;
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+.views {
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.views-label { font-size: 11px; color: var(--muted); }
+.boost-chip {
+  background: var(--warn);
+  color: #5e4400;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  animation: pulse 1s infinite;
+}
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+/* ============ ВИДЕО (ЗОНА КЛИКА) ============ */
+.video {
+  position: absolute;
+  inset: 42px 0 0 0;
+  z-index: 1;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  background-size: cover;
+  background-position: center;
+  transition: background 1.2s ease;
+}
+.video-glow {
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.06), transparent 60%);
+  pointer-events: none;
+}
+/* затемнение под текст при кастомной обложке */
+.video-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0,0,0,.35), transparent 40%, transparent 55%, rgba(0,0,0,.4));
+  opacity: 0;
+  transition: opacity .5s;
+  pointer-events: none;
+}
+.video.has-asset .video-shade { opacity: 1; }
+
+/* Кастомная обложка: cover-масштаб и без наложенных фильтров градиентных тем */
+.video.has-asset {
+  background-size: cover;
+  background-position: center;
+  filter: none;
+}
+
+/* ============ ФОНЫ ПО УРОВНЯМ ТРЕНДА (заглушка, пока нет своей картинки в assets/trends/) ============
+   Вместо диагонального двухцветного градиента — виньетка одного тона + тонкие
+   диагональные хэйрлайны (отсылка к шуму/сканлайнам видео). Каждый тренд задаёт
+   только свой --tone через CSS-переменную, сама "рецептура" фона общая —
+   так видно, что оформление придумано, а не сгенерено под каждый уровень отдельно.
+   На поздних, "потерявших берега" трендах добавляется второй, более интенсивный
+   слой (--tone2 + анимация) — эскалация под стать бренрот-сюжету игры. */
+.video[class*="trend-"] {
+  background-color: #0a0a0c;
+  background-image:
+    repeating-linear-gradient(115deg, rgba(255,255,255,.035) 0px, rgba(255,255,255,.035) 1px, transparent 1px, transparent 8px),
+    radial-gradient(130% 90% at 50% 108%, var(--tone), transparent 62%);
+}
+.video.trend-normis     { --tone: #2c5fb0; }
+.video.trend-deadinside { --tone: #2a2a2e; filter: grayscale(.85); }
+.video.trend-sigma      { --tone: #4a2470; }
+.video.trend-ai         { --tone: #a83f9e; }
+.video.trend-absurd     { --tone: #1f8fae; }
+
+/* Поздние тренды: тот же рецепт + второй пульсирующий слой цвета — момент,
+   где стоит "потратить смелость" один раз, а не размазывать её по всем уровням. */
+.video.trend-meta,
+.video.trend-tyrant,
+.video.trend-disciple,
+.video.trend-plague,
+.video.trend-trillion,
+.video.trend-singularity {
+  background-image:
+    repeating-linear-gradient(115deg, rgba(255,255,255,.05) 0px, rgba(255,255,255,.05) 1px, transparent 1px, transparent 8px),
+    radial-gradient(90% 70% at 50% 20%, var(--tone2), transparent 65%),
+    radial-gradient(130% 90% at 50% 108%, var(--tone), transparent 62%);
+  animation: trendPulse 5s ease-in-out infinite;
+}
+.video.trend-meta        { --tone: #8a1f45; --tone2: #1fa8a0; }
+.video.trend-tyrant      { --tone: #2b1d55; --tone2: #6a2fd6; }
+.video.trend-disciple    { --tone: #7a5a1e; --tone2: #d6b23f; }
+.video.trend-plague      { --tone: #234d22; --tone2: #6fae2e; }
+.video.trend-trillion    { --tone: #6b4a12; --tone2: #f0c419; }
+.video.trend-singularity { --tone: #1a1440; --tone2: #7a3ff2; }
+@keyframes trendPulse {
+  0%, 100% { filter: brightness(1) saturate(1); }
+  50%      { filter: brightness(1.12) saturate(1.25); }
+}
+
+/* Центральный блок тренда — единый flex-контейнер вместо трёх независимо
+   позиционированных элементов с "магическими" отступами. Так длинное название
+   (например, "Абсолютный Гигачад Брейнрота") просто раздвигает соседей вниз,
+   а не наезжает на них. */
+.trend-head {
+  position: absolute;
+  top: 12%;
+  left: 0; right: 58px; /* тот же отступ, что и у progress-wrap — не залезаем на колонку иконок */
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+}
+.trend-emoji {
+  text-align: center;
+  font-size: 84px;
+  line-height: 1;
+  filter: drop-shadow(0 8px 20px rgba(0,0,0,.4));
+  animation: floatEmoji 3s ease-in-out infinite;
+}
+@keyframes floatEmoji {
+  0%,100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-14px) rotate(4deg); }
+}
+.trend-name {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 22px;
+  line-height: 1.15;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -.2px;
+  color: #fff;
+  -webkit-text-stroke: 1.5px rgba(0,0,0,.55);
+  paint-order: stroke fill;
+  text-shadow: 0 4px 16px rgba(0,0,0,.5);
+}
+.trend-slogan {
+  text-align: center;
+  font-size: 14px;
+  color: rgba(255,255,255,.92);
+  text-shadow: 0 2px 8px rgba(0,0,0,.5);
+  z-index: 2;
+  padding: 0 16px;
+}
+
+/* Прогресс до следующего тренда */
+.progress-wrap {
+  position: absolute;
+  bottom: 96px;
+  left: 14px; right: 58px;
+  z-index: 4;
+  background: rgba(0,0,0,.5);
+  /* Вырезанный уголок вместо ровного скругления по всем углам — так плашка
+     прогресса читается как отдельный, "прикреплённый" UI-элемент поверх видео,
+     а не ещё одна дефолтная скруглённая карточка. */
+  border-radius: 3px 14px 14px 14px;
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%, 0 14px);
+  padding: 8px 12px;
+  backdrop-filter: blur(4px);
+  /* фиксированная высота — окно не «скачет» при длинных названиях трендов */
+  height: 58px;
+  overflow: hidden;
+}
+.progress-level {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.progress-bar {
+  height: 8px;
+  background: rgba(255,255,255,.15);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 5px;
+}
+.progress-bar::after {
+  content: "";
+  display: block;
+  height: 100%;
+  width: var(--p, 0%);
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 6px;
+  transition: width .3s ease;
+}
+.progress-next {
+  font-size: 11px;
+  color: rgba(255,255,255,.85);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Частицы-эмодзи */
+.particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+}
+.emoji-bit {
+  position: absolute;
+  font-size: 26px;
+  animation: flyUp .8s ease-out forwards;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+@keyframes flyUp {
+  0%   { transform: translate(0,0) scale(.5); opacity: 1; }
+  100% { transform: translate(var(--dx), -90px) scale(1.3); opacity: 0; }
+}
+.emoji-pop {
+  position: absolute;
+  font-size: 46px;
+  animation: popBig .6s ease-out forwards;
+  z-index: 5;
+}
+@keyframes popBig {
+  0%   { transform: scale(.2); opacity: 0; }
+  40%  { transform: scale(1.3); opacity: 1; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+/* ============ ПРАВЫЕ КНОПКИ ============ */
+.side-actions {
+  position: absolute;
+  right: 8px;
+  bottom: 110px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 6;
+}
+.side-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 4px;
+  text-shadow: 0 2px 6px rgba(0,0,0,.6);
+  transition: transform .08s;
+}
+.side-btn:active { transform: scale(.85); }
+.sb-ico { font-size: 28px; }
+.side-btn.liked .sb-ico { animation: likeBump .35s; }
+.sb-num { font-size: 11px; font-weight: 600; }
+@keyframes likeBump {
+  0%,100% { transform: scale(1); } 50% { transform: scale(1.5); }
+}
+
+/* ============ НИЖНИЙ АВТОР ============ */
+.bottom-user {
+  position: absolute;
+  bottom: 12px;
+  left: 12px; right: 52px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  pointer-events: none;
+}
+.avatar {
+  font-size: 26px;
+  background: #444;
+  width: 38px; height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+}
+.handle { font-size: 14px; text-shadow: 0 2px 6px rgba(0,0,0,.6); }
+.handle .status { color: var(--accent2); font-weight: 700; }
+.income-line {
+  font-size: 12px;
+  color: rgba(255,255,255,.85);
+  background: rgba(0,0,0,.4);
+  padding: 3px 8px;
+  border-radius: 10px;
+  width: fit-content;
+  backdrop-filter: blur(3px);
+  white-space: nowrap;
+}
+
+/* ============ ТЕНЕВОЙ БАН ============ */
+.shadowban {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: rgba(0,0,0,.78);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.sb-box {
+  background: var(--panel);
+  border: 1px solid var(--danger);
+  border-radius: 20px;
+  padding: 22px;
+  text-align: center;
+  width: 100%;
+  max-width: 280px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.5);
+}
+.sb-ico { font-size: 44px; }
+.sb-title { font-size: 20px; font-weight: 800; color: var(--danger); margin-bottom: 8px; }
+.sb-desc { font-size: 13px; color: var(--muted); margin-bottom: 14px; line-height: 1.4; }
+.sb-progress { height: 10px; background: #2c2c30; border-radius: 6px; overflow: hidden; margin-bottom: 14px; }
+.sb-fill { height: 100%; width: 0%; background: var(--ok); border-radius: 6px; transition: width .1s; }
+.sb-ad-btn {
+  width: 100%;
+  background: var(--accent);
+  border: none;
+  color: #fff;
+  font-weight: 700;
+  padding: 12px;
+  border-radius: 14px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 15px;
+}
+.sb-ad-btn:active { transform: scale(.97); }
+.sb-ad-timer {
+  width: 100%;
+  background: var(--panel2);
+  color: var(--accent2);
+  font-weight: 600;
+  padding: 12px;
+  border-radius: 14px;
+  margin-bottom: 8px;
+}
+.sb-hint { font-size: 13px; color: #ddd; margin-top: 12px; }
+
+/* ============ ЕЖЕДНЕВНЫЙ БОНУС ============ */
+.daily-bonus {
+  position: absolute;
+  inset: 0;
+  z-index: 41;
+  background: rgba(0,0,0,.78);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.db-box {
+  background: var(--panel);
+  border: 1px solid var(--warn);
+  border-radius: 20px;
+  padding: 22px;
+  text-align: center;
+  width: 100%;
+  max-width: 280px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.5);
+}
+.db-ico { font-size: 44px; margin-bottom: 6px; }
+.db-title { font-size: 20px; font-weight: 800; color: var(--warn); margin-bottom: 8px; }
+.db-desc { font-size: 13px; color: var(--muted); margin-bottom: 14px; line-height: 1.4; }
+.db-amount-label { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+.db-amount { font-size: 30px; font-weight: 900; color: var(--ok); margin-bottom: 16px; }
+.db-claim-btn {
+  width: 100%;
+  background: var(--accent);
+  border: none;
+  color: #fff;
+  font-weight: 700;
+  padding: 12px;
+  border-radius: 14px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+.db-claim-btn:active { transform: scale(.97); }
+.db-double-btn {
+  width: 100%;
+  background: var(--warn);
+  border: none;
+  color: #5e4400;
+  font-weight: 700;
+  padding: 11px;
+  border-radius: 14px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+}
+.db-double-btn:active { transform: scale(.97); }
