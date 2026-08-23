@@ -103,6 +103,48 @@ body {
   .lang-btn { right: 14px; }
 }
 
+/* ============ КНОПКА x2-БУСТА ЗА РЕКЛАМУ ============
+   Стоит наверху слева, сразу правее рейла магазина улучшений — зеркально
+   кнопке смены языка, которая стоит левее правого рейла. */
+.quick-boost-btn {
+  position: fixed;
+  top: 14px;
+  left: 316px;
+  z-index: 47;
+  max-width: min(46vw, 260px);
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 18px;
+  border: 2px solid var(--accent);
+  background: var(--panel);
+  color: #fff;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 12.5px;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,.4);
+  transition: transform .15s, border-color .15s, opacity .15s;
+}
+.quick-boost-btn:hover { border-color: var(--accent2); }
+.quick-boost-btn:active { transform: scale(.95); }
+.quick-boost-btn:disabled {
+  opacity: .6;
+  cursor: default;
+  transform: none;
+}
+
+@media (max-width: 1400px) {
+  .quick-boost-btn { font-size: 11.5px; padding: 0 10px; }
+}
+
+@media (max-width: 1120px) {
+  .quick-boost-btn { left: 14px; max-width: min(60vw, 260px); }
+}
+
 .maintitle {
   text-align: center;
   margin-bottom: 20px;

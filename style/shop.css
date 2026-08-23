@@ -93,7 +93,7 @@
 }
 .up-cost:disabled { background: #3a3a40; color: var(--muted); cursor: not-allowed; }
 .up-cost:not(:disabled):active { transform: scale(.95); }
-.up-cost.maxed { background: var(--ok); cursor: default; }
+.up-cost.maxed { background: var(--ok); color: #fff; cursor: default; }
 
 /* ============ БУСТ ============
    Та же логика: имя/описание сверху на всю ширину, кнопка запуска —

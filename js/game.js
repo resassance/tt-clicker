@@ -129,6 +129,18 @@ function checkTrend() {
   if (idx !== cache.curTrend) renderTrend(idx, true);
 }
 
+/* ================== ФОНОВАЯ СЦЕНА ================== */
+
+function checkBackground() {
+  const idx = bgIndexFor(state.views);
+  if (idx !== cache.curBg) {
+    cache.curBg = idx;
+    const scene = BACKGROUNDS[idx];
+    applyCustomBackground(scene.id);
+    toast(t('ui.toastNewScene')(t('scenes.' + scene.id)), 'evo');
+  }
+}
+
 /* ================== ТЕНЕВОЙ БАН ================== */
 
 function activateShadowBan() {
@@ -221,6 +233,7 @@ function onVideoClick(e) {
 
   spawnEmoji(e.clientX, e.clientY);
   checkTrend();
+  checkBackground();
   renderLight();
 }
 
@@ -321,6 +334,7 @@ function tick() {
   }
 
   checkTrend();
+  checkBackground();
 
   if (!state.shadowBanActive && now >= cache.nextBanAt) {
     activateShadowBan();

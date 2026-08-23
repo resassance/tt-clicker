@@ -141,38 +141,23 @@ function renderMultUpgrades() {
   }
 }
 
-function renderBoost() {
-  const wrap = el.boostUpgrades;
-  wrap.innerHTML = '';
-  for (const b of BOOST_CONFIGS) {
-    const active = boostActive();
-
-    const card = document.createElement('div');
-    card.className = 'boost-card';
-    card.innerHTML =
-      '<div class="up-ico">' + b.icon + '</div>' +
-      '<div class="boost-info">' +
-      '<div class="boost-name">' + t('boosts.' + b.id + '.name') + '</div>' +
-      '<div class="boost-desc">' + t('boosts.' + b.id + '.desc') + '</div>' +
-      '</div>';
-
-    const btn = document.createElement('button');
-    btn.className = 'boost-buy';
-    const idle = t('ui.boostIdleLabel');
-    if (active) {
-      btn.textContent = t('ui.activeBoostLabel')(boostLeftSec());
-    } else if (state.boostAdPlaying) {
-      btn.textContent = t('ui.boostAdPlayingLabel');
-    } else {
-      btn.textContent = idle;
-    }
-    btn.disabled = active || state.boostAdPlaying;
-    btn.addEventListener('click', () => buyBoost(b.id));
-
-    card.appendChild(btn);
-    wrap.appendChild(card);
-    boostBtnRefs[b.id] = { btn, idleText: idle };
+/* Кнопка x2-буста наверху экрана — иконка + компактный лейбл, чтобы
+   помещаться в узкую плашку рядом с рейлом магазина улучшений. */
+function renderQuickBoost() {
+  const btn = el.quickBoostBtn;
+  if (!btn) return;
+  const b = BOOST_CONFIGS[0];
+  const active = boostActive();
+  btn.title = t('boosts.' + b.id + '.name') + ' — ' + t('boosts.' + b.id + '.desc');
+  if (active) {
+    btn.textContent = t('ui.quickBoostActive')(b.mult, boostLeftSec());
+  } else if (state.boostAdPlaying) {
+    btn.textContent = t('ui.quickBoostPlaying');
+  } else {
+    btn.textContent = t('ui.quickBoostIdle')(b.mult);
   }
+  btn.disabled = active || state.boostAdPlaying;
+  boostBtnRefs[b.id] = { btn };
 }
 
 /* Быстрая live-проверка доступности кнопок (без перестройки DOM) */
@@ -189,20 +174,7 @@ function syncShopAffordability() {
     const r = multBtnRefs[u.id];
     if (r) r.btn.disabled = upgradeLevel(u.id) >= u.maxLevel || !affordMultUpgrade(u);
   }
-  for (const b of BOOST_CONFIGS) {
-    const r = boostBtnRefs[b.id];
-    if (!r) continue;
-    if (boostActive()) {
-      r.btn.disabled = true;
-      r.btn.textContent = t('ui.activeBoostLabel')(boostLeftSec());
-    } else if (state.boostAdPlaying) {
-      r.btn.disabled = true;
-      r.btn.textContent = t('ui.boostAdPlayingLabel');
-    } else {
-      r.btn.disabled = false;
-      r.btn.textContent = r.idleText;
-    }
-  }
+  renderQuickBoost();
   for (const p of PHONES) {
     const r = phoneBtnRefs[p.id];
     if (r) r.btn.disabled = viewsInt() < r.price;
@@ -350,7 +322,7 @@ function renderAll() {
   renderUpgradeList(el.clickUpgrades, CLICK_UPGRADES, 'click');
   renderUpgradeList(el.autoUpgrades, AUTO_UPGRADES, 'auto');
   renderMultUpgrades();
-  renderBoost();
+  renderQuickBoost();
   renderPhoneShop();
   renderStats();
   renderTrendTrack();

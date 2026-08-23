@@ -6,17 +6,18 @@
 
 const TRENDS = [
   { id: 'normis',      threshold: 0,                       emoji: '🐱', pool: ['🐱', '🕺', '😂', '🙈', '❤️', '📱'] },
-  { id: 'girlypop',    threshold: 40,                       emoji: '💅', pool: ['💅', '🎀', '💖', '✨', '👛', '🩷'] },
-  { id: 'deadinside',  threshold: 100,                      emoji: '💀', pool: ['💀', '🖤', '🎧', '😭', '⚫', '🪦'] },
-  { id: 'sigma',       threshold: 1000,                     emoji: '🗿', pool: ['🗿', '💪', '📈', '🔥', '😤', '🧠'] },
-  { id: 'looksmaxx',   threshold: 3000,                     emoji: '🪞', pool: ['🪞', '🧴', '🦷', '📏', '💉', '🧬'] },
-  { id: 'ai',          threshold: 10000,                    emoji: '🤖', pool: ['🤖', '🦝', '🐹', '✨', '🎶', '😵'] },
-  { id: 'absurd',      threshold: 100000,                   emoji: '🍆', pool: ['🍆', '🥒', '🕺', '💥', '🌈', '🤯'] },
+  { id: 'girlypop',    threshold: 500,                      emoji: '🖤', pool: ['🖤', '🌙', '💋', '✨', '🎧', '💅'] },
+  { id: 'deadinside',  threshold: 10000,                    emoji: '💀', pool: ['💀', '🖤', '🎧', '😭', '⚫', '🪦'] },
+  { id: 'sigma',       threshold: 25000,                    emoji: '🗿', pool: ['🗿', '💪', '📈', '🔥', '😤', '🧠'] },
+  { id: 'looksmaxx',   threshold: 50000,                    emoji: '🪞', pool: ['🪞', '🧴', '🦷', '📏', '💉', '🧬'] },
+  { id: 'ai',          threshold: 75000,                    emoji: '🤖', pool: ['🤖', '🦝', '🐹', '✨', '🎶', '😵'] },
+  { id: 'absurd',      threshold: 150000,                   emoji: '🍆', pool: ['🍆', '🥒', '🕺', '💥', '🌈', '🤯'] },
   { id: 'cryptobro',   threshold: 300000,                   emoji: '🪙', pool: ['🪙', '📈', '🚀', '💸', '🦍', '🐕'] },
-  { id: 'meta',        threshold: 1000000,                  emoji: '🌟', pool: ['🌟', '👁️', '🌀', '💜', '🚀', '♾️'] },
-  { id: 'tyrant',      threshold: 100000000,                emoji: '🌀', pool: ['🌀', '🧿', '👁️', '🌪️', '💫', '🔮'] },
+  { id: 'meta',        threshold: 700000,                   emoji: '🌟', pool: ['🌟', '👁️', '🌀', '💜', '🚀', '♾️'] },
+  { id: 'tyrant',      threshold: 100000000,                emoji: '🔊', pool: ['🔊', '🎶', '🌀', '⚡', '🔥', '🕺'] },
   { id: 'grifter',     threshold: 300000000,                emoji: '💼', pool: ['💼', '🕶️', '📊', '🤝', '💰', '🎩'] },
-  { id: 'disciple',    threshold: 1000000000,               emoji: '😇', pool: ['😇', '⛪', '🥲', '🎀', '✝️', '🍰'] },
+  { id: 'diva',        threshold: 500000000,                emoji: '🩰', pool: ['🩰', '💅', '🎭', '💋', '👑', '✨'] },
+  { id: 'disciple',    threshold: 1000000000,               emoji: '😈', pool: ['😈', '👹', '💚', '😆', '🤡', '🖤'] },
   { id: 'plague',      threshold: 10000000000,              emoji: '☣️', pool: ['☣️', '🧑‍🚀', '🦠', '🧟', '💊', '😷'] },
   { id: 'aufguys',     threshold: 30000000000,              emoji: '🐺', pool: ['🧢', '🐺', '🎧', '🔥', '🅰️', '💪'] },
   { id: 'trillion',    threshold: 100000000000,             emoji: '💎', pool: ['💎', '🤑', '🏦', '🪙', '📊', '♾️'] },
@@ -106,5 +107,14 @@ const DAILY_BONUS_MIN = 50;
 const ASSET_DIR = 'assets/trends/';
 const PHONE_ASSET_DIR = 'assets/phones/';
 const BG_ASSET_DIR = 'assets/bg/';
-const BG_ASSET_NAME = 'background';
 const ASSET_EXTS = ['png', 'jpg', 'jpeg', 'webp', 'gif'];
+
+/* Смена фоновой сцены по мере роста просмотров — файлы кладутся как
+   assets/bg/<id>.<png|jpg|jpeg|webp|gif>, порог триггерит смену независимо
+   от трендов. */
+const BACKGROUNDS = [
+  { id: 'bedroom', threshold: 0 },
+  { id: 'kitchen', threshold: 100000 },
+  { id: 'school',  threshold: 50000000 },
+  { id: 'yard',    threshold: 5000000000 },
+];

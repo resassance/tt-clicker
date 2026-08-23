@@ -75,7 +75,8 @@ async function init() {
   cache.curTrend = trendIndexFor(state.views);
   renderTrend(cache.curTrend, false);
   applyPhoneSkin();
-  applyCustomBackground();
+  cache.curBg = bgIndexFor(state.views);
+  applyCustomBackground(BACKGROUNDS[cache.curBg].id);
 
   el.video.addEventListener('click', onVideoClick);
   el.shadowBan.addEventListener('click', onShadowBanClick);
@@ -94,6 +95,7 @@ async function init() {
   window.addEventListener('resize', closeRails);
 
   if (el.langBtn) el.langBtn.addEventListener('click', toggleLang);
+  if (el.quickBoostBtn) el.quickBoostBtn.addEventListener('click', () => buyBoost(BOOST_CONFIGS[0].id));
   if (el.dailyBonusClaimBtn) el.dailyBonusClaimBtn.addEventListener('click', onDailyBonusClaim);
   if (el.dailyBonusDoubleBtn) el.dailyBonusDoubleBtn.addEventListener('click', onDailyBonusDouble);
 

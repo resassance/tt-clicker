@@ -165,7 +165,8 @@
 .video.trend-disciple,
 .video.trend-plague,
 .video.trend-trillion,
-.video.trend-singularity {
+.video.trend-singularity,
+.video.trend-diva {
   background-image:
     repeating-linear-gradient(115deg, rgba(255,255,255,.05) 0px, rgba(255,255,255,.05) 1px, transparent 1px, transparent 8px),
     radial-gradient(90% 70% at 50% 20%, var(--tone2), transparent 65%),
@@ -178,6 +179,7 @@
 .video.trend-plague      { --tone: #234d22; --tone2: #6fae2e; }
 .video.trend-trillion    { --tone: #6b4a12; --tone2: #f0c419; }
 .video.trend-singularity { --tone: #1a1440; --tone2: #7a3ff2; }
+.video.trend-diva        { --tone: #6b1230; --tone2: #d6488f; }
 @keyframes trendPulse {
   0%, 100% { filter: brightness(1) saturate(1); }
   50%      { filter: brightness(1.12) saturate(1.25); }

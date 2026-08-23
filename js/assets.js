@@ -80,11 +80,11 @@ function detectPhoneAsset(id, cb) { detectAssetIn(PHONE_ASSET_DIR, id, cb); }
 
 /* ---- Общий фон страницы ---- */
 
-function detectBackgroundAsset(cb) { detectAssetIn(BG_ASSET_DIR, BG_ASSET_NAME, cb); }
+function detectBackgroundAsset(id, cb) { detectAssetIn(BG_ASSET_DIR, id, cb); }
 
-function applyCustomBackground() {
+function applyCustomBackground(id) {
   if (!el.customBg) return;
-  detectBackgroundAsset((res) => {
+  detectBackgroundAsset(id, (res) => {
     if (res.status === 'found') {
       el.customBg.style.backgroundImage =
         'linear-gradient(rgba(10,10,12,.45), rgba(10,10,12,.45)), url("' + res.url + '")';

@@ -24,6 +24,7 @@ let state = DEFAULT_STATE();
 
 const cache = {
   curTrend: 0,
+  curBg: 0,
   nextBanAt: Date.now() + 1000 * 60 * 2,
   pendingDailyBonus: 0,
 };
@@ -53,7 +54,7 @@ const el = {
   sbAdTimer: $('sbAdTimer'),
   clickUpgrades: $('clickUpgrades'),
   autoUpgrades: $('autoUpgrades'),
-  boostUpgrades: $('boostUpgrades'),
+  quickBoostBtn: $('quickBoostBtn'),
   multUpgrades: $('multUpgrades'),
   panelStats: $('panelStats'),
   statViews: $('statViews'),
@@ -160,6 +161,14 @@ function trendIndexFor(views) {
   let idx = 0;
   for (let i = 0; i < TRENDS.length; i++) {
     if (viewsInt() >= TRENDS[i].threshold) idx = i;
+  }
+  return idx;
+}
+
+function bgIndexFor(views) {
+  let idx = 0;
+  for (let i = 0; i < BACKGROUNDS.length; i++) {
+    if (viewsInt() >= BACKGROUNDS[i].threshold) idx = i;
   }
   return idx;
 }
